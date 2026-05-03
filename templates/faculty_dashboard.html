@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Faculty Dashboard</h2>
+    <p>Manage confessions, delete records with reason, and mark solved problems.</p>
+</section>
+
+<section class="grid two">
+    <div class="card">
+        <h3>Delete Confession</h3>
+        <form method="post" class="form">
+            <input type="hidden" name="action" value="delete">
+            <label>CID</label>
+            <input type="text" name="cid" required>
+            <label>Reason</label>
+            <textarea name="reason" rows="3" required></textarea>
+            <button type="submit" class="btn danger">Delete + Archive</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Mark Problem As Solved</h3>
+        <form method="post" class="form">
+            <input type="hidden" name="action" value="solve">
+            <label>CID</label>
+            <input type="text" name="cid" required>
+            <label>Solution Note (optional)</label>
+            <textarea name="solved_note" rows="3"></textarea>
+            <button type="submit" class="btn">Move To Solved</button>
+        </form>
+    </div>
+</section>
+
+<section class="card">
+    <h3>All Active Confessions</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>CID</th>
+                    <th>Student ID</th>
+                    <th>Message</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in confessions %}
+                    <tr>
+                        <td>{{ c.get("cid", c.get("_id")) }}</td>
+                        <td>{{ c.get("student_id") }}</td>
+                        <td>{{ c.get("confession_text", "") }}</td>
+                        <td>{{ format_datetime(c.get("created_at")) }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4">No active confessions found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Solved Problems</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>CID</th>
+                    <th>Student ID</th>
+                    <th>Message</th>
+                    <th>Solved At</th>
+                    <th>Solution Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in solved_records %}
+                    <tr>
+                        <td>{{ s.get("cid", "N/A") }}</td>
+                        <td>{{ s.get("student_id", "N/A") }}</td>
+                        <td>{{ s.get("confession_text", "") }}</td>
+                        <td>{{ format_datetime(s.get("solved_at")) }}</td>
+                        <td>{{ s.get("solution_note", "") }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">No solved records found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

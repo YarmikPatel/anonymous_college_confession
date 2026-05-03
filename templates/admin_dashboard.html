@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Admin Dashboard</h2>
+    <div class="stats">
+        <div class="stat"><span>Total Students</span><strong>{{ totals.students }}</strong></div>
+        <div class="stat"><span>Active Confessions</span><strong>{{ totals.confessions }}</strong></div>
+        <div class="stat"><span>Solved Problems</span><strong>{{ totals.solved }}</strong></div>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Delete Student Account</h3>
+    <form method="post" class="form inline">
+        <div>
+            <label>Student ID</label>
+            <input type="text" name="student_id" required>
+        </div>
+        <div>
+            <label>Reason</label>
+            <input type="text" name="reason" required>
+        </div>
+        <div class="form-btn">
+            <button type="submit" class="btn danger">Delete + Archive</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Deleted Confession Records</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>CID</th>
+                    <th>Student ID</th>
+                    <th>Message</th>
+                    <th>Reason</th>
+                    <th>Deleted By</th>
+                    <th>Deleted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in deleted_confessions %}
+                    <tr>
+                        <td>{{ d.get("cid", "N/A") }}</td>
+                        <td>{{ d.get("student_id", "N/A") }}</td>
+                        <td>{{ d.get("confession_text", "") }}</td>
+                        <td>{{ d.get("delete_reason", "") }}</td>
+                        <td>{{ d.get("deleted_by_username", "N/A") }}</td>
+                        <td>{{ format_datetime(d.get("deleted_at")) }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No deleted confession records found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Other Deleted Records</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Student ID</th>
+                    <th>Linked Confessions</th>
+                    <th>Reason</th>
+                    <th>Deleted By</th>
+                    <th>Deleted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in deleted_other %}
+                    <tr>
+                        <td>{{ r.get("record_type", "N/A") }}</td>
+                        <td>{{ r.get("student_data", {}).get("student_id", "N/A") }}</td>
+                        <td>{{ r.get("linked_confessions_count", 0) }}</td>
+                        <td>{{ r.get("delete_reason", "") }}</td>
+                        <td>{{ r.get("deleted_by_username", "N/A") }}</td>
+                        <td>{{ format_datetime(r.get("deleted_at")) }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">No other deleted records found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

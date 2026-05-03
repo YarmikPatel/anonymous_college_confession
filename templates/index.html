@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Home {% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Welcome</h1>
+    <p>Use your role to continue.</p>
+    <div class="grid three">
+        <a class="btn" href="{{ url_for('student_register') }}">Student Register</a>
+        <a class="btn" href="{{ url_for('student_login') }}">Student Login</a>
+        <a class="btn" href="{{ url_for('faculty_login') }}">Faculty Login</a>
+        <a class="btn" href="{{ url_for('admin_login') }}">Admin Login</a>
+    </div>
+</section>
+{% endblock %}

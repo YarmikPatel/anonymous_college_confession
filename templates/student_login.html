@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Student Login{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h2>Student Login</h2>
+    {% if new_student_id %}
+        <div class="flash success">
+            <strong>Your Student ID:</strong> {{ new_student_id }}<br>
+            Save this ID. It will remain visible here until you login.
+        </div>
+    {% endif %}
+    <form method="post" class="form">
+        <label>Student ID</label>
+        <input type="text" name="student_id" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit" class="btn">Login</button>
+    </form>
+</section>
+{% endblock %}
